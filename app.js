@@ -124,6 +124,9 @@ function renderMode() {
   if (h.mode === "live") {
     banner.className = "mode-banner live";
     banner.textContent = `AI 에이전트 연결됨 · ${h.model}${h.fallbackModel ? " (폴백 " + h.fallbackModel + ")" : ""}${h.embeddings ? " · 하이브리드 검색" : ""}`;
+  } else if (h.staticDemo) {
+    banner.className = "mode-banner demo";
+    banner.textContent = "체험 모드(브라우저 규칙 기반) — Gemini 서버 없이 이 브라우저에서 도구 호출·저장·계산이 똑같이 동작해요. 실제 AI 에이전트(Gemini)는 서버 연결 시 동작합니다.";
   } else {
     banner.className = "mode-banner demo";
     banner.textContent = "체험 모드(규칙 기반) — Gemini 키가 연결되지 않아 규칙으로 응답해요. 도구 호출·저장·계산은 똑같이 동작해요.";
@@ -1026,6 +1029,14 @@ function bindEvents() {
 
 async function boot() {
   bindEvents();
+  // 정적 호스팅(GitHub Pages) 브라우저 내 체험 모드가 준비될 때까지 기다린다(서버 호스트면 즉시 통과)
+  if (window.__agirokStaticDemoReady) {
+    try {
+      await window.__agirokStaticDemoReady;
+    } catch {
+      /* 실패하면 그대로 서버 모드로 시도 */
+    }
+  }
   try {
     state.health = await api("/api/health");
   } catch {
