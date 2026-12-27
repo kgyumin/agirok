@@ -1,5 +1,5 @@
 // 아기록 서비스 워커 — 정적 셸만 캐시(오프라인 화면 유지). /api/* 는 절대 캐시하지 않는다.
-const CACHE = "agirok-shell-f2ac012064";
+const CACHE = "agirok-shell-d011552da0";
 const SHELL = [
   "./",
   "./index.html",

@@ -11,7 +11,7 @@
 | 개발 방식 | **A유형(프로그래밍 기반)** — Node.js 22 + Cloudflare Workers 호환 모듈 + 바닐라 JS PWA (런타임 의존성 0개) |
 | 이 저장소 상태 | **공개 배포 (2026-12-27)** — GitHub `kgyumin/agirok` 푸시 · GitHub Pages 체험 URL **https://kgyumin.github.io/agirok/** (브라우저 내 규칙 기반 체험 모드). 라이브 Gemini 에이전트는 Cloudflare Workers(서버) 연결 시 동작 |
 | 데모 데이터 | 가상 아기 **하늘이 · 11개월** (최근 14일 256건) — 실제 아이 이름·생일·연락처 등 개인정보 0건 |
-| 검증 요약 | 단위 테스트 **90/90**, eval 20문장 **데모 20/20 · 라이브(Gemini) 20/20**, Playwright 실측 **88/88** (390×844·1440×900), 보안 스캔 **0 hits** |
+| 검증 요약 | 단위 테스트 **92/92**, eval 20문장 **데모 20/20 · 라이브(Gemini) 20/20**, Playwright 실측 **88/88** (390×844·1440×900), 보안 스캔 **0 hits** |
 
 ---
 
@@ -183,7 +183,7 @@ cd agirok
 # 1) 빌드 (public/ → dist/ + sw.js 캐시 스탬프 + 민감 패턴 점검)
 node scripts/build.mjs
 
-# 2) 단위 테스트 (90개)
+# 2) 단위 테스트 (92개)
 node --test tests/*.test.js
 
 # 3) eval 20문장 — 데모 모드(키 불필요)
@@ -199,6 +199,7 @@ node src/server/index.js --dist        # http://127.0.0.1:8787 (키 없으면 �
 node evals/run-eval.mjs --mode live
 
 # 6) Playwright 실측 + 스크린샷 (390×844 · 1440×900)
+#    measure.py 가 서버 시각을 오늘 20:47 KST 로 고정(AGIROK_TEST_NOW)해 하루 중 어느 때 돌려도 같은 결과가 나온다
 python3 scripts/measure.py             # Chromium 시스템 라이브러리가 없으면 LD_LIBRARY_PATH 지정
 
 # 7) 보안 스캔 (API 키·전화·이메일 형태 + gitignored .security-extra 의 추가 패턴 0건)
@@ -206,11 +207,11 @@ python3 scripts/measure.py             # Chromium 시스템 라이브러리가 �
 bash scripts/security-scan.sh
 ```
 
-### 8.1 검증 결과 (2026-12-27 로컬 실행)
+### 8.1 검증 결과 (2026-12-28 로컬 실행)
 
 | 검증 | 결과 | 근거 파일 |
 |---|---|---|
-| 단위 테스트 (`node --test`) | **90 / 90 통과** — 시간·기간 경계, 합계·평균·간격, 주간 독립 대조, 도구 스키마 5종, 원자적 저장, edit_event(수정·삭제·모호성·latest·패치 검증·수면 재계산), BM25·하이브리드·캐시, 숫자 가드, 문진표, 에이전트 루프(가짜 LLM), 데모 NLU, HTTP API | `tests/*.test.js` |
+| 단위 테스트 (`node --test`) | **92 / 92 통과** — 시간·기간 경계, 합계·평균·간격, 주간 독립 대조, 도구 스키마 5종, 원자적 저장, edit_event(수정·삭제·모호성·latest·패치 검증·수면 재계산), BM25·하이브리드·캐시, 숫자 가드, 문진표, 에이전트 루프(가짜 LLM), 데모 NLU(구어체 체온·증상·동사 없는 수정 표현 회귀 포함), HTTP API | `tests/*.test.js` |
 | eval 20문장 — 데모(규칙 기반) | **20 / 20 (100%)** | `evals/results-demo.json` |
 | eval 20문장 — 라이브(Gemini 실호출) | **20 / 20 (100%)** — 주 모델 18건 · 폴백 모델 2건(L07·E02) · 숫자 가드 재생성 2건(L05·A01) · 검색 하이브리드 실동작(M01 `mode=hybrid`) · 총 163,951 토큰 | `evals/results-live.json` |
 | Playwright 실측 (390×844 · 1440×900 × 8단계 = 16화면 상태) | **88 / 88 체크 통과** — 가로 넘침 **0**, 44px 미만 터치 대상 **0**, 콘솔/페이지 에러 **0**, 최소 글꼴 11px. 실제 조작: 체험 시작 → 한 줄 기록(배지) → 요약 질문 → 오늘 카드 → 주간 차트 → 수정 모달 저장 → 삭제 → 문진표 3일 전환·복사(클립보드 검증)·인쇄 CSS → 기억 검색 → 수정 반영 확인 | `docs/measure-results.json` |
@@ -250,7 +251,7 @@ agirok/
 │  │  ├─ events.js time.js store.js seed.js http.js
 │  ├─ server/ index.js json-store.js        # 로컬 Node 서버 (정적 + /api + JSON 파일 저장)
 │  └─ worker/ index.js                      # Cloudflare Workers 진입점 (Static Assets + KV)
-├─ tests/                   # node --test 단위 테스트 10개 파일 (90 테스트)
+├─ tests/                   # node --test 단위 테스트 10개 파일 (92 테스트)
 ├─ evals/ eval-20.json · run-eval.mjs · results-demo.json · results-live.json
 ├─ scripts/ build.mjs · measure.py · make-icons.py · security-scan.sh
 ├─ docs/ screens/*.png · measure-results.json · security-scan.txt
@@ -282,6 +283,7 @@ agirok/
 - **체험 URL: https://kgyumin.github.io/agirok/** (GitHub Pages, `gh-pages` 브랜치 = `dist/`)
 - GitHub Pages 는 정적 호스팅이라 `/api/*` 서버가 없다. 그래서 **`public/static-demo.js`** 가 `*.github.io` 에서 같은 에이전트 코어(`dist/core/*`,  `src/core/*`)를 브라우저 안에서 실행한다.
   - **체험 모드(규칙 기반 파서 + 실제 도구 5종)**: 한 줄 기록(`log_events`)·요약(`get_summary`)·문진표(`build_doctor_note`)·기억 검색(`search_memories`)·수정/삭제(`edit_event`)가 모두 브라우저에서 동작한다. 기록은 그 브라우저의 `localStorage` 에만 저장된다.
+  - **실제 Gemini 라이브 실행 기록 보기**: 체험 모드 배너의 버튼을 누르면 서버에서 실제 Gemini API로 실행해 저장한 `evals/results-live.json`(20문장 · 자동 검증 항목 129개 원본)을 앱 안에서 그대로 볼 수 있다 — 실제 LLM의 도구 선택·인자·숫자 가드 재생성·의료 고지 증빙.
   - **Gemini 호출(라이브 모드)은 서버에서만** 한다. 브라우저에는 API 키가 없다.
   - 서버 API 가 있는 호스트(로컬 `127.0.0.1`, Cloudflare `*.workers.dev`)에서는 `static-demo.js` 가 아무 일도 하지 않는다.
 - 로컬 서버나 정적 서버에서 체험 모드를 미리 보려면 `.../?staticdemo=1`, 서버 모드를 강제하려면 `.../?forceapi=1`.

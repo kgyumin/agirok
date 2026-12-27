@@ -32,6 +32,13 @@ DOWNLOADS = ROOT.parent.parent / "downloads"
 DOCS_SCREENS = ROOT / "docs" / "screens"
 RESULT_JSON = ROOT / "docs" / "measure-results.json"
 
+# 실측 기준일(오늘, KST) — 시드가 날짜에 상대적이므로 기대값도 오늘 날짜로 계산한다
+KST = datetime.timezone(datetime.timedelta(hours=9))
+MEASURE_DATE = datetime.datetime.now(KST).date()
+MEASURE_NOW = f"{MEASURE_DATE.isoformat()}T20:47:00+09:00"
+THREE_DAY_RANGE = f"{(MEASURE_DATE - datetime.timedelta(days=2)).isoformat()} ~ {MEASURE_DATE.isoformat()}"
+FLIP_MMDD = (MEASURE_DATE - datetime.timedelta(days=5)).strftime("%m-%d")  # 시드의 '처음 뒤집기' = 오늘-5일
+
 VIEWPORTS = [
     {"label": "390×844", "width": 390, "height": 844, "scale": 2, "mobile": True},
     {"label": "1440×900", "width": 1440, "height": 900, "scale": 1, "mobile": False},
@@ -129,6 +136,7 @@ def start_server(port: int, data_path: Path):
     env["PORT"] = str(port)
     env["AGIROK_MODE"] = "demo"  # 실측은 규칙 기반(도구 호출·저장·계산 동일)으로 결정적으로
     env["AGIROK_DATA_PATH"] = str(data_path)
+    env["AGIROK_TEST_NOW"] = MEASURE_NOW  # 하루 중 어느 시각에 돌려도 같은 결과가 나오도록 시드를 기준일 20:47 KST로 고정
     env.pop("GEMINI_API_KEY", None)  # 키는 실측 서버에 넘기지 않는다
     proc = subprocess.Popen(
         [node, "src/server/index.js", "--dist"],
@@ -295,7 +303,7 @@ def run_viewport(browser, vp, results):
         check(checks, "문진표: 의료 고지 포함", "진단·처방이 아닌 병원 방문 전 기록 정리 도구" in doc_text)
         measure("doctor", shot=True)
         page.click('#doctor-body [data-days="3"]')
-        wait_until(page, "document.querySelector('#doctor-body').textContent.includes('최근 3일: 2026-12-25 ~ 2026-12-27')", 8000)
+        wait_until(page, f"document.querySelector('#doctor-body').textContent.includes('최근 3일: {THREE_DAY_RANGE}')", 8000)
         check(checks, "문진표: 3일로 기간 전환", True)
         page.click("#btn-copy")
         wait_until(page, "document.querySelector('#toast') && document.querySelector('#toast').textContent.includes('복사')", 5000)
@@ -321,7 +329,7 @@ def run_viewport(browser, vp, results):
         page.click("#btn-msearch")
         wait_until(page, "document.querySelector('#memory-body').textContent.includes('검색 결과')", 8000)
         res_text = page.inner_text("#memory-body")
-        check(checks, "기억: 검색 '처음 뒤집기' → 12-22 결과 카드 + BM25 태그", "12-22" in res_text and "처음 뒤집기" in res_text and "키워드(BM25)" in res_text, res_text[:80].replace("\n", " "))
+        check(checks, f"기억: 검색 '처음 뒤집기' → {FLIP_MMDD} 결과 카드 + BM25 태그", FLIP_MMDD in res_text and "처음 뒤집기" in res_text and "키워드(BM25)" in res_text, res_text[:80].replace("\n", " "))
         measure("memory_results")
 
         # 저장소 반영 확인(편집 후 오늘 화면) — loadToday 가 새 요약을 그릴 때까지 기다린다

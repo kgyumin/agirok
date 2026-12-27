@@ -3,6 +3,7 @@
 //
 // 실행: node src/server/index.js [--dist] [--port 8787]
 // 환경: GEMINI_API_KEY(선택), AGIROK_DATA_PATH, AGIROK_MODE=demo, AGIROK_MODEL ...
+//       AGIROK_TEST_NOW — 실측 재현용 고정 시각(테스트 전용, 예: 2026-12-27T20:47:00+09:00)
 import http from "node:http";
 import path from "node:path";
 import { promises as fs } from "node:fs";
@@ -43,6 +44,8 @@ const SECURITY_HEADERS = {
 };
 
 const store = new JsonFileStore(DATA_PATH);
+const TEST_NOW_MS = process.env.AGIROK_TEST_NOW ? Date.parse(process.env.AGIROK_TEST_NOW) : NaN;
+const testNow = Number.isFinite(TEST_NOW_MS) ? () => TEST_NOW_MS : undefined;
 
 function readBody(req) {
   return new Promise((resolve, reject) => {
@@ -106,7 +109,7 @@ const server = http.createServer(async (req, res) => {
         else if (typeof v === "string") headers.set(k, v);
       }
       const request = new Request(url.toString(), { method, headers, body });
-      const response = await handleApi(request, { store, env: process.env });
+      const response = await handleApi(request, { store, env: process.env, ...(testNow ? { now: testNow } : {}) });
       const out = Buffer.from(await response.arrayBuffer());
       const respHeaders = {};
       response.headers.forEach((v, k) => {

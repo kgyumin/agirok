@@ -45,6 +45,8 @@ async function main() {
   await copyDir(SRC, OUT);
   // 정적 호스팅(GitHub Pages) 브라우저 내 체험 모드용: 에이전트 코어(src/core)를 dist/core 로 함께 배포
   await copyDir(path.join(ROOT, "src", "core"), path.join(OUT, "core"));
+  // 실제 Gemini 라이브 실행 기록(증빙) — 체험 모드 배너의 '실제 Gemini 실행 기록 보기'에서 읽는다
+  await fs.copyFile(path.join(ROOT, "evals", "results-live.json"), path.join(OUT, "live-evidence.json"));
 
   // sw.js 캐시 버전 = 파일 내용 해시(빌드마다 갱신)
   const hash = crypto.createHash("sha256");

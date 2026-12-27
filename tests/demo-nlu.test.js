@@ -150,3 +150,62 @@ test("doctor 의도: 기간 추출", () => {
   assert.equal(parseMessage("최근 3일 문진표 정리해줘", { nowMs: NOW }).args.days, 3);
   assert.equal(parseMessage("2주치 문진표 만들어줘", { nowMs: NOW }).args.days, 14);
 });
+
+test("회귀: 구어체 체온('37.8도야')·증상('열이 났어'·'토해')·첫 이 오인식", () => {
+  const fever = parseMessage("오늘 밤에 열이 났어", { nowMs: NOW });
+  assert.equal(fever.intent, "log");
+  assert.equal(fever.args.events[0].type, "symptom");
+  assert.ok(!fever.args.events.some((e) => e.type === "milestone")); // '열이 났'을 '이 났'(첫 이)으로 읽지 않는다
+
+  const temp = parseMessage("열이 38.2도야", { nowMs: NOW });
+  assert.equal(temp.intent, "log");
+  assert.equal(temp.args.events[0].type, "temperature");
+  assert.equal(temp.args.events[0].valueC, 38.2);
+
+  const temp2 = parseLog("체온 36.8도였어", { nowMs: NOW });
+  assert.equal(temp2.events.length, 1);
+  assert.equal(temp2.events[0].valueC, 36.8);
+  assert.equal(temp2.unmatched.length, 0);
+
+  const vomit = parseMessage("아기가 계속 토해", { nowMs: NOW });
+  assert.equal(vomit.intent, "log");
+  assert.equal(vomit.args.events[0].type, "symptom");
+  assert.ok(vomit.args.events[0].text.includes("토해"));
+
+  const tooth = parseMessage("첫 이가 났어", { nowMs: NOW });
+  assert.equal(tooth.intent, "log");
+  assert.equal(tooth.args.events[0].type, "milestone");
+  assert.equal(tooth.args.events[0].title, "첫 이");
+});
+
+test("회귀: 동사 없는 수정 표현('100ml를 110ml로')·요약 질문 변형·지난주·1시간 반", () => {
+  const up = parseMessage("아까 8시 분유 100ml를 110ml로", { nowMs: NOW });
+  assert.equal(up.intent, "edit");
+  assert.equal(up.args.action, "update");
+  assert.deepEqual(up.args.lookup, { type: "feed", date: "2026-12-27", time: "08:00" });
+  assert.deepEqual(up.args.patch, { amountMl: 110 });
+
+  const up2 = parseMessage("아까 4시 분유 90을 100으로", { nowMs: NOW });
+  assert.equal(up2.intent, "edit");
+  assert.deepEqual(up2.args.patch, { amountMl: 100 });
+
+  for (const [msg, period] of [
+    ["어제 수유량 알려줘", "day"],
+    ["오늘 수유 횟수", "day"],
+    ["오늘 낮잠 총 시간은?", "day"],
+    ["어제 낮잠 몇 시간 잤어?", "day"],
+    ["오늘 뭐 먹었지?", "day"],
+    ["지난주 수유량 평균", "week"],
+  ]) {
+    const p = parseMessage(msg, { nowMs: NOW });
+    assert.equal(p.intent, "summary", `"${msg}" → ${p.intent}`);
+    assert.equal(p.args.period, period, msg);
+  }
+  assert.equal(parseMessage("어제 수유량 알려줘", { nowMs: NOW }).args.date, "2026-12-26");
+  assert.equal(parseMessage("지난주 수유량 평균", { nowMs: NOW }).args.date, "2026-12-20");
+
+  const half = parseLog("아까 낮잠 1시간 반이었어", { nowMs: NOW });
+  assert.equal(half.events.length, 1);
+  assert.equal(half.events[0].type, "sleep");
+  assert.equal((Date.parse(half.events[0].endAt) - Date.parse(half.events[0].startAt)) / 60000, 90);
+});

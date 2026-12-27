@@ -145,9 +145,9 @@ function parseClause(clause, { nowMs, dayOffset, state }) {
   const events = [];
   let remaining = rest;
 
-  // 1) 체온
-  const tempRe = /(?:체온\s*(?:은|는|이)?\s*)?(\d{1,2}(?:\.\d)?)\s*(?:℃|도)(?![가-힣])/;
-  const tempAlt = /체온\s*(?:은|는|이)?\s*(\d{1,2}(?:\.\d)?)/;
+  // 1) 체온 — "37.8도야" "체온 36.8도였어" "열 38.5" 같은 구어체 꼬리까지 한 번에 걸는다
+  const tempRe = /(?:체온\s*(?:은|는|이)?\s*)?(\d{1,2}(?:\.\d)?)\s*(?:℃|도)(?:야|였어|였음|였|예요|에요|이에요|입니다|이야|임|라고|라서|이고|까)?/;
+  const tempAlt = /(?:체온|열)\s*(?:은|는|이)?\s*(\d{1,2}(?:\.\d)?)/;
   const tm = remaining.match(tempRe) || remaining.match(tempAlt);
   if (tm) {
     const v = parseFloat(tm[1]);
@@ -218,11 +218,19 @@ function parseClause(clause, { nowMs, dayOffset, state }) {
         endMs = plus12 > startMs && plus12 - startMs <= 12 * 3600 * 1000 ? plus12 : endMs + DAY_MS;
       }
     } else {
-      const durH = remaining.match(/(\d{1,2})\s*시간\s*(?:(\d{1,2})\s*분)?/);
+      const durH = remaining.match(/(\d{1,2})\s*시간\s*(?:(반)|(\d{1,2})\s*분)?/);
       const durM = remaining.match(/(\d{1,2})\s*분(?!\s*전)/);
       let durMin = null;
-      if (durH) durMin = Number(durH[1]) * 60 + (durH[2] ? Number(durH[2]) : 0);
+      if (durH) durMin = Number(durH[1]) * 60 + (durH[2] ? 30 : durH[3] ? Number(durH[3]) : 0);
       else if (durM) durMin = Number(durM[1]);
+      if (durMin == null) {
+        // "한 시간 반" 같은 한글 수사
+        const korH = remaining.match(/(한|두|세|네)\s*시간\s*(반)?\s*(?:(\d{1,2})\s*분)?/);
+        if (korH) {
+          const hMap = { 한: 1, 두: 2, 세: 3, 네: 4 };
+          durMin = hMap[korH[1]] * 60 + (korH[2] ? 30 : korH[3] ? Number(korH[3]) : 0);
+        }
+      }
       if (times.length === 1) {
         if (durMin && /까지/.test(clause)) {
           endMs = times[0].ms;
@@ -290,7 +298,7 @@ function parseClause(clause, { nowMs, dayOffset, state }) {
   let milestoneTitle = null;
   if (/뒤집/.test(remaining)) milestoneTitle = firstWord ? "처음 뒤집기" : "뒤집기";
   else if (/웃/.test(remaining) && /(웃었|웃는|웃음|웃어|웃기)/.test(remaining)) milestoneTitle = firstWord ? "처음 웃음" : "웃음";
-  else if (/(첫\s*이|이가\s*났|이\s*났|이\s*나왔)/.test(remaining)) milestoneTitle = "첫 이";
+  else if (/(첫\s*이|이가\s*났|이\s*났|이\s*나왔)/.test(remaining) && !/(열이?\s*(?:났|나|있))/.test(remaining)) milestoneTitle = "첫 이";
   else if (/(걸음마|걸었|첫\s*걸음)/.test(remaining)) milestoneTitle = "첫 걸음";
   else if (/배밀이/.test(remaining)) milestoneTitle = "배밀이";
   else if (/박수/.test(remaining)) milestoneTitle = "첫 박수";
@@ -305,7 +313,7 @@ function parseClause(clause, { nowMs, dayOffset, state }) {
   }
 
   // 9) 증상
-  if (/(콧물|기침|설사|구토|발진|열이\s*나|발열|보채|보챘|보챔)/.test(remaining)) {
+  if (/(콧물|기침|가래|설사|구토|토해|토했|토함|게워|발진|땀띠|열이\s*나|열이\s*났|열나|발열|미열|고열|보채|보챘|보챔|잘\s*안\s*먹|먹는\s*걸\s*거부)/.test(remaining)) {
     const txt = remaining.replace(/[!?.]+/g, " ").replace(/\s+/g, " ").trim();
     if (txt.length >= 2) {
       events.push({ type: "symptom", text: txt.slice(0, 200), ...withTime(times, nowMs) });
@@ -435,7 +443,14 @@ export function parseMessage(message, { nowMs }) {
     return { intent: "doctor", args: { days } };
   }
 
-  if (/(수정|바꿔|바꾸|고쳐|정정|지워|삭제|없던\s*걸로|취소)/.test(text)) {
+  const editVerb = /(수정|바꿔|바꾸|고쳐|정정|지워|삭제|없던\s*걸로|취소)/.test(text);
+  // "아까 8시 분유 100ml를 110ml로" 처럼 동사 없이 'A를 B로'만 말해도 수정 의도로 본다(아까·시각 같은 대상 단서가 있을 때)
+  const implicitUpdate =
+    !editVerb &&
+    /(아까|방금|그\s|최근|마지막|\d{1,2}\s*시|\d{1,2}\s*:\s*\d{2})/.test(text) &&
+    /(\d+(?:\.\d+)?)\s*(?:도|℃|ml|mL|밀리|분)?\s*(?:을|를|에서|→|->)\s*(\d+(?:\.\d+)?)\s*(?:도|℃|ml|mL|밀리|분)?\s*(?:로|으로)/.test(text) &&
+    /(분유|수유|모유|체온|기저귀|이유식|낮잠|수면|약|복용|투약|뒤집|웃)/.test(text);
+  if (editVerb || implicitUpdate) {
     const edit = parseEdit(text, nowMs);
     const hasTarget = edit.lookup.type || edit.lookup.time || edit.lookup.latest;
     if (hasTarget) {
@@ -458,12 +473,13 @@ export function parseMessage(message, { nowMs }) {
     return { intent: "search", args: { query, ...(types ? { types } : {}), limit: 5 } };
   }
 
-  const summaryKw = /(요약|총량|총\s*합|얼마나|얼마|몇\s*(?:번|회|ml|mL|밀리|쌌|갔)|비교|평균|간격|패턴|통계|어땠|어때|어떻|추이)/;
+  const summaryKw = /(요약|총량|총\s*합|합계|수유량|수유\s*양|먹은\s*양|먹인\s*양|먹은량|총\s*시간|몇\s*시간|얼마\s*동안|횟수|회수|얼마나|얼마|몇\s*(?:번|회|ml|mL|밀리|쌌|갔)|비교|평균|간격|패턴|통계|어땠|어때|어떻|추이|뭐\s*(?:먹|마셨|했|먹었))/;
   if (summaryKw.test(text)) {
-    const isWeek = /(이번\s*주|이번주|주간|최근\s*7일|7일|일주일|한\s*주)/.test(text);
+    const isWeek = /(이번\s*주|이번주|주간|최근\s*7일|7일|일주일|한\s*주|지난\s*주|지난주|저번\s*주|전\s*주)/.test(text);
     let date;
     const dOff = dayWordOffset(text);
     if (dOff != null) date = addDays(kstDateStr(nowMs), dOff);
+    else if (/(지난\s*주|지난주|저번\s*주|전\s*주)/.test(text)) date = addDays(kstDateStr(nowMs), -7);
     let compare = "auto";
     if (isWeek) {
       if (/(지난\s*주|전주|비교)/.test(text)) compare = "prev_week";
