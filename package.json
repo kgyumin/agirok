@@ -1,0 +1,20 @@
+{
+  "name": "agirok",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "아기록 — 한 줄이면 끝나는 우리 아기 기록 에이전트 (세종사이버대 AI·AI 에이전트 활용 공모전 출품작, 로컬 1차 개발본)",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node src/server/index.js",
+    "start": "node src/server/index.js --dist",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/*.test.js",
+    "eval": "node evals/run-eval.mjs --mode demo",
+    "eval:live": "node evals/run-eval.mjs --mode live",
+    "measure": "python3 scripts/measure.py",
+    "scan": "bash scripts/security-scan.sh"
+  }
+}

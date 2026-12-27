@@ -1,0 +1,639 @@
+{
+  "generatedAt": "2026-12-27T21:27:18+09:00",
+  "viewports": [
+    {
+      "viewport": "390×844",
+      "steps": [
+        {
+          "viewport": "390×844",
+          "screen": "onboarding",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "downloads/agirok_v1_1_onboarding.png"
+        },
+        {
+          "viewport": "390×844",
+          "screen": "chat",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "downloads/agirok_v1_2_chat.png"
+        },
+        {
+          "viewport": "390×844",
+          "screen": "today",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "downloads/agirok_v1_3_today.png"
+        },
+        {
+          "viewport": "390×844",
+          "screen": "week",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "downloads/agirok_v1_4_week.png"
+        },
+        {
+          "viewport": "390×844",
+          "screen": "week_edit_modal",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": []
+        },
+        {
+          "viewport": "390×844",
+          "screen": "doctor",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "downloads/agirok_v1_5_doctor.png"
+        },
+        {
+          "viewport": "390×844",
+          "screen": "memory",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "downloads/agirok_v1_6_memory.png"
+        },
+        {
+          "viewport": "390×844",
+          "screen": "memory_results",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "onboarding: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "onboarding: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "onboarding: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "온보딩: 체험 모드 배너 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "체험 시작: 하늘이 · 11개월 프로필",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "채팅: 입력창 한 줄 → log_events 기록 1건 배지 + 03:00 분유 150ml",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "채팅: get_summary 도구 배지 + 숫자 가드 통과 칩",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "채팅: 요약 응답에 580ml·어제 같은 시각 비교 인용",
+          "ok": true,
+          "detail": "시간 10분 · 기저귀 3회 · 이유식 2회 • 최근 체온 36.8℃ (09:00) • 어제 같은 시각(21:27)까지 대비: 수유 110ml 많아요, 수면 610분 적어요, 기저귀 1회 적어요 🔧 get_summary · 오늘 요약 계산 체험 모드(규칙 기반) 응답 ✓ 숫자 가드 통과"
+        },
+        {
+          "name": "chat: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "chat: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "chat: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "오늘: 수유 580ml·5회 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "오늘: 수면 2시간 10분·기저귀 3회 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "오늘: 어제 같은 시각 대비 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "today: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "today: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "today: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "주간: 7일 막대·수면 밴드·날짜 칩",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "week: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "week: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "week: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "주간: 오늘 기록 목록에 수정 버튼",
+          "ok": true,
+          "detail": "rows=13"
+        },
+        {
+          "name": "week_edit_modal: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "week_edit_modal: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "week_edit_modal: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "주간: 수정 모달로 02:00 분유 120 → 130 저장",
+          "ok": true,
+          "detail": "분유 130ml"
+        },
+        {
+          "name": "주간: 삭제 버튼으로 기록 1건 삭제",
+          "ok": true,
+          "detail": "13→12"
+        },
+        {
+          "name": "문진표: 7일 문진표 텍스트·하늘이 11개월",
+          "ok": true,
+          "detail": "아기록 · 병원 방문 전 기록 정리 하늘이 · 11개월 · 최근 7일: 2026-12-21 ~ 2026-12"
+        },
+        {
+          "name": "문진표: 의료 고지 포함",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "doctor: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "doctor: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "doctor: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "문진표: 3일로 기간 전환",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "문진표: 원클릭 복사 → 클립보드에 문진표 텍스트",
+          "ok": true,
+          "detail": "아기록 · 병원 방문 전 기록 정리 하늘이 · 11개월 · 최근 3일: 2026-12-25 ~ 2026-12"
+        },
+        {
+          "name": "문진표: 인쇄 CSS — 탭바·헤더 숨김, 문진표만 출력",
+          "ok": true,
+          "detail": "tabbar=none doctor=block"
+        },
+        {
+          "name": "기억: 첫 순간 타임라인에 처음 뒤집기·처음 웃음·첫 이",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "memory: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "memory: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "memory: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "기억: 검색 '처음 뒤집기' → 12-22 결과 카드 + BM25 태그",
+          "ok": true,
+          "detail": "기억 검색 첫 순간·메모·증상·이유식 기록을 찾아봐요 검색 처음 뒤집기 웃음 이유식 콧물 “처음 뒤집기” 검색 결과 2건 키워드(BM25) 12"
+        },
+        {
+          "name": "memory_results: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=390 inner=390"
+        },
+        {
+          "name": "memory_results: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "memory_results: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "수정 반영: 오늘 화면 수유 590ml·5회",
+          "ok": true,
+          "detail": "12월 27일 (일) 오늘 · 기록 12건 🍼 수유 590ml 5회 · 평균 간격 2시간 23분 ▲ 어제 같은 시각 대비 120ml 🌙 수면 2시간 10분 낮잠 2회 · 가장 긴 1시간 20분 ▼ 어제 같은 시각 대"
+        }
+      ]
+    },
+    {
+      "viewport": "1440×900",
+      "steps": [
+        {
+          "viewport": "1440×900",
+          "screen": "onboarding",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "work/agirok/docs/screens/desktop-1440-onboarding.png"
+        },
+        {
+          "viewport": "1440×900",
+          "screen": "chat",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "work/agirok/docs/screens/desktop-1440-chat.png"
+        },
+        {
+          "viewport": "1440×900",
+          "screen": "today",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "work/agirok/docs/screens/desktop-1440-today.png"
+        },
+        {
+          "viewport": "1440×900",
+          "screen": "week",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "work/agirok/docs/screens/desktop-1440-week.png"
+        },
+        {
+          "viewport": "1440×900",
+          "screen": "week_edit_modal",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": []
+        },
+        {
+          "viewport": "1440×900",
+          "screen": "doctor",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 12,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "work/agirok/docs/screens/desktop-1440-doctor.png"
+        },
+        {
+          "viewport": "1440×900",
+          "screen": "memory",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": [],
+          "screenshot": "work/agirok/docs/screens/desktop-1440-memory.png"
+        },
+        {
+          "viewport": "1440×900",
+          "screen": "memory_results",
+          "overflow": false,
+          "overflowAmount": 0,
+          "minFont": 11,
+          "smallCount": 0,
+          "small": [],
+          "consoleErrors": []
+        }
+      ],
+      "checks": [
+        {
+          "name": "onboarding: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "onboarding: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "onboarding: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "온보딩: 체험 모드 배너 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "체험 시작: 하늘이 · 11개월 프로필",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "채팅: 입력창 한 줄 → log_events 기록 1건 배지 + 03:00 분유 150ml",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "채팅: get_summary 도구 배지 + 숫자 가드 통과 칩",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "채팅: 요약 응답에 580ml·어제 같은 시각 비교 인용",
+          "ok": true,
+          "detail": "시간 10분 · 기저귀 3회 · 이유식 2회 • 최근 체온 36.8℃ (09:00) • 어제 같은 시각(21:27)까지 대비: 수유 110ml 많아요, 수면 610분 적어요, 기저귀 1회 적어요 🔧 get_summary · 오늘 요약 계산 체험 모드(규칙 기반) 응답 ✓ 숫자 가드 통과"
+        },
+        {
+          "name": "chat: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "chat: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "chat: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "오늘: 수유 580ml·5회 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "오늘: 수면 2시간 10분·기저귀 3회 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "오늘: 어제 같은 시각 대비 표시",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "today: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "today: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "today: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "주간: 7일 막대·수면 밴드·날짜 칩",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "week: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "week: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "week: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "주간: 오늘 기록 목록에 수정 버튼",
+          "ok": true,
+          "detail": "rows=13"
+        },
+        {
+          "name": "week_edit_modal: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "week_edit_modal: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "week_edit_modal: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "주간: 수정 모달로 02:00 분유 120 → 130 저장",
+          "ok": true,
+          "detail": "분유 130ml"
+        },
+        {
+          "name": "주간: 삭제 버튼으로 기록 1건 삭제",
+          "ok": true,
+          "detail": "13→12"
+        },
+        {
+          "name": "문진표: 7일 문진표 텍스트·하늘이 11개월",
+          "ok": true,
+          "detail": "아기록 · 병원 방문 전 기록 정리 하늘이 · 11개월 · 최근 7일: 2026-12-21 ~ 2026-12"
+        },
+        {
+          "name": "문진표: 의료 고지 포함",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "doctor: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "doctor: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "doctor: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "문진표: 3일로 기간 전환",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "문진표: 원클릭 복사 → 클립보드에 문진표 텍스트",
+          "ok": true,
+          "detail": "아기록 · 병원 방문 전 기록 정리 하늘이 · 11개월 · 최근 3일: 2026-12-25 ~ 2026-12"
+        },
+        {
+          "name": "문진표: 인쇄 CSS — 탭바·헤더 숨김, 문진표만 출력",
+          "ok": true,
+          "detail": "tabbar=none doctor=block"
+        },
+        {
+          "name": "기억: 첫 순간 타임라인에 처음 뒤집기·처음 웃음·첫 이",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "memory: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "memory: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "memory: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "기억: 검색 '처음 뒤집기' → 12-22 결과 카드 + BM25 태그",
+          "ok": true,
+          "detail": "기억 검색 첫 순간·메모·증상·이유식 기록을 찾아봐요 검색 처음 뒤집기 웃음 이유식 콧물 “처음 뒤집기” 검색 결과 2건 키워드(BM25) 12"
+        },
+        {
+          "name": "memory_results: 가로 넘침 0",
+          "ok": true,
+          "detail": "scrollWidth=1440 inner=1440"
+        },
+        {
+          "name": "memory_results: 44px 미만 터치 대상 0",
+          "ok": true,
+          "detail": "[]"
+        },
+        {
+          "name": "memory_results: 콘솔/페이지 에러 0",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "수정 반영: 오늘 화면 수유 590ml·5회",
+          "ok": true,
+          "detail": "12월 27일 (일) 오늘 · 기록 12건 🍼 수유 590ml 5회 · 평균 간격 2시간 23분 ▲ 어제 같은 시각 대비 120ml 🌙 수면 2시간 10분 낮잠 2회 · 가장 긴 1시간 20분 ▼ 어제 같은 시각 대"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "checks_total": 88,
+    "checks_passed": 88,
+    "overflows": 0,
+    "smallTouchTargets": 0,
+    "consoleErrors": 0,
+    "minFontPx": 11
+  }
+}

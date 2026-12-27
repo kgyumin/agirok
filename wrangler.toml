@@ -1,0 +1,30 @@
+# Cloudflare Workers 배포 설정 (아직 배포하지 않음 — 로컬 1차 개발본)
+#
+# 배포 예정 구조
+#   - 정적 UI(dist/) : Workers Static Assets 로 같은 도메인의 "/" 에서 서빙
+#   - API(/api/*)    : 같은 Worker(src/worker/index.js) 가 처리, /api/* 는 Worker 가 먼저 받음
+#   - 저장소         : KV 바인딩 AGIROK_KV (가족 코드별 JSON 1건)
+#   - 비밀값         : GEMINI_API_KEY 는 Worker Secret 으로만 등록  (wrangler secret put GEMINI_API_KEY)
+#
+# 사용 예 (저장소를 공개한 뒤):
+#   wrangler kv namespace create AGIROK_KV      → id 를 아래 placeholder 에 붙여넣기
+#   wrangler secret put GEMINI_API_KEY
+#   wrangler deploy
+
+name = "agirok"
+main = "src/worker/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+[[kv_namespaces]]
+binding = "AGIROK_KV"
+id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+[vars]
+AGIROK_MODEL = "gemini-3.5-flash-lite"
+AGIROK_FALLBACK_MODEL = "gemini-3.1-flash-lite"
+AGIROK_EMBED_MODEL = "gemini-embedding-001"

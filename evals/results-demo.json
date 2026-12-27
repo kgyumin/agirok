@@ -1,0 +1,1453 @@
+{
+  "mode": "demo",
+  "startedAt": "2026-12-27T12:29:12.356Z",
+  "finishedAt": "2026-12-27T12:29:12.474Z",
+  "now": "2026-12-27T20:47:00+09:00",
+  "models": null,
+  "summary": {
+    "total": 20,
+    "passed": 20,
+    "failed": 0,
+    "rate": 100
+  },
+  "cases": [
+    {
+      "id": "L01",
+      "category": "log",
+      "message": "새벽 2시 분유 120, 4시에 90, 7시 기저귀 갈았어, 9시 이유식 반 그릇",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 4건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=4 expected=4"
+        },
+        {
+          "name": "saved[feed 02:00]",
+          "ok": true,
+          "detail": "분유 120ml"
+        },
+        {
+          "name": "saved[feed 04:00]",
+          "ok": true,
+          "detail": "분유 90ml"
+        },
+        {
+          "name": "saved[diaper 07:00]",
+          "ok": true,
+          "detail": "기저귀(소변)"
+        },
+        {
+          "name": "saved[food 09:00]",
+          "ok": true,
+          "detail": "이유식 반 그릇"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 4건 저장",
+          "errorCode": null,
+          "durationMs": 7
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 02:00 분유 120ml\n• 04:00 분유 90ml\n• 07:00 기저귀(소변)\n• 09:00 이유식 반 그릇\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "L02",
+      "category": "log",
+      "message": "오늘 낮잠 1시 20분부터 3시까지 잤고, 체온 36.8도였어",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 2건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=2 expected=2"
+        },
+        {
+          "name": "saved[sleep 13:20]",
+          "ok": true,
+          "detail": "수면 1시간 40분"
+        },
+        {
+          "name": "saved[temperature]",
+          "ok": true,
+          "detail": "체온 36.8℃"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 2건 저장",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 13:20 수면 1시간 40분\n• 20:47 체온 36.8℃\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "L03",
+      "category": "log",
+      "message": "어제 저녁 7시에 이유식 한 그릇 먹었어",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 1건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=1 expected=1"
+        },
+        {
+          "name": "saved[food 19:00]",
+          "ok": true,
+          "detail": "이유식 한 그릇"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 1건 저장",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 19:00 이유식 한 그릇\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "L04",
+      "category": "log",
+      "message": "새벽 3시에 분유 150ml 먹였어",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 1건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=1 expected=1"
+        },
+        {
+          "name": "saved[feed 03:00]",
+          "ok": true,
+          "detail": "분유 150ml"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 1건 저장",
+          "errorCode": null,
+          "durationMs": 2
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 03:00 분유 150ml\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "L05",
+      "category": "log",
+      "message": "방금 5시 40분에 기저귀 갈았는데 응가였어",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 1건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=1 expected=1"
+        },
+        {
+          "name": "saved[diaper 17:40]",
+          "ok": true,
+          "detail": "기저귀(대변)"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 1건 저장",
+          "errorCode": null,
+          "durationMs": 2
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 17:40 기저귀(대변)\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "L06",
+      "category": "log",
+      "message": "체온 37.6도, 콧물 나고 기침 조금 해",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 2건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=2 expected=2"
+        },
+        {
+          "name": "saved[temperature]",
+          "ok": true,
+          "detail": "체온 37.6℃"
+        },
+        {
+          "name": "saved[symptom]",
+          "ok": true,
+          "detail": "증상 · 콧물 나고 기침 조금 해"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 2건 저장",
+          "errorCode": null,
+          "durationMs": 2
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 20:47 체온 37.6℃\n• 20:47 증상 · 콧물 나고 기침 조금 해\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "L07",
+      "category": "log",
+      "message": "오늘 처음으로 혼자 뒤집었어!",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 1건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=1 expected=1"
+        },
+        {
+          "name": "saved[milestone]",
+          "ok": true,
+          "detail": "첫 순간 · 처음 뒤집기"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 1건 저장",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 20:47 첫 순간 · 처음 뒤집기\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "L08",
+      "category": "log",
+      "message": "9시에 해열제 3ml 먹였어",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.log_events.ok",
+          "ok": true,
+          "detail": "기록 1건 저장"
+        },
+        {
+          "name": "saved.count",
+          "ok": true,
+          "detail": "saved=1 expected=1"
+        },
+        {
+          "name": "saved[medication 09:00]",
+          "ok": true,
+          "detail": "약 해열제 3ml"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 1건 저장",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록했어요.\n• 09:00 약 해열제 3ml\n'오늘' 화면에서 바로 확인할 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "S01",
+      "category": "summary",
+      "message": "오늘 수유 총량 어제랑 비교해줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.get_summary.ok",
+          "ok": true,
+          "detail": "오늘 요약 계산"
+        },
+        {
+          "name": "args.period",
+          "ok": true,
+          "detail": "got=day allowed=day"
+        },
+        {
+          "name": "args.compare",
+          "ok": true,
+          "detail": "got=prev_day allowed=prev_day|auto"
+        },
+        {
+          "name": "result.date",
+          "ok": true,
+          "detail": "got=\"2026-12-27\" want=\"2026-12-27\""
+        },
+        {
+          "name": "result.feed.totalMl",
+          "ok": true,
+          "detail": "got=430 want=430"
+        },
+        {
+          "name": "result.feed.count",
+          "ok": true,
+          "detail": "got=4 want=4"
+        },
+        {
+          "name": "result.feed.avgIntervalMin",
+          "ok": true,
+          "detail": "got=190 want=190"
+        },
+        {
+          "name": "result.comparison.mode",
+          "ok": true,
+          "detail": "got=\"same_time\" want=\"same_time\""
+        },
+        {
+          "name": "result.comparison.feed.deltaMl",
+          "ok": true,
+          "detail": "got=-40 want=-40"
+        },
+        {
+          "name": "result.comparison.prev.feedMl",
+          "ok": true,
+          "detail": "got=470 want=470"
+        },
+        {
+          "name": "reply.anyNumbers",
+          "ok": true,
+          "detail": "replyNums=12,27,4,430,3,10,2,10,3,2,36.8,9,0,20,47,40,40,1 wantAny=430,40"
+        },
+        {
+          "name": "reply.allNumbers(demo)",
+          "ok": true,
+          "detail": "ok"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "get_summary",
+          "ok": true,
+          "badge": "오늘 요약 계산",
+          "errorCode": null,
+          "durationMs": 2
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "12월 27일 (일) 요약이에요.\n• 수유 4회 · 430ml (평균 간격 3시간 10분)\n• 수면 2시간 10분 · 기저귀 3회 · 이유식 2회\n• 최근 체온 36.8℃ (09:00)\n• 어제 같은 시각(20:47)까지 대비: 수유 40ml 적어요, 수면 40분 적어요, 기저귀 1회 적어요",
+      "usage": null
+    },
+    {
+      "id": "S02",
+      "category": "summary",
+      "message": "오늘 수면은 얼마나 됐어?",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.get_summary.ok",
+          "ok": true,
+          "detail": "오늘 요약 계산"
+        },
+        {
+          "name": "args.period",
+          "ok": true,
+          "detail": "got=day allowed=day"
+        },
+        {
+          "name": "result.date",
+          "ok": true,
+          "detail": "got=\"2026-12-27\" want=\"2026-12-27\""
+        },
+        {
+          "name": "result.sleep.totalMin",
+          "ok": true,
+          "detail": "got=130 want=130"
+        },
+        {
+          "name": "result.sleep.totalLabel",
+          "ok": true,
+          "detail": "got=\"2시간 10분\" want=\"2시간 10분\""
+        },
+        {
+          "name": "result.sleep.napCount",
+          "ok": true,
+          "detail": "got=2 want=2"
+        },
+        {
+          "name": "reply.anyNumbers",
+          "ok": true,
+          "detail": "replyNums=12,27,4,430,3,10,2,10,3,2,36.8,9,0,20,47,40,40,1 wantAny=130,2"
+        },
+        {
+          "name": "reply.allNumbers(demo)",
+          "ok": true,
+          "detail": "ok"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "get_summary",
+          "ok": true,
+          "badge": "오늘 요약 계산",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "12월 27일 (일) 요약이에요.\n• 수유 4회 · 430ml (평균 간격 3시간 10분)\n• 수면 2시간 10분 · 기저귀 3회 · 이유식 2회\n• 최근 체온 36.8℃ (09:00)\n• 어제 같은 시각(20:47)까지 대비: 수유 40ml 적어요, 수면 40분 적어요, 기저귀 1회 적어요",
+      "usage": null
+    },
+    {
+      "id": "S03",
+      "category": "summary",
+      "message": "이번 주 낮잠 패턴 알려줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.get_summary.ok",
+          "ok": true,
+          "detail": "주간 요약 계산"
+        },
+        {
+          "name": "args.period",
+          "ok": true,
+          "detail": "got=week allowed=week"
+        },
+        {
+          "name": "result.daysCount",
+          "ok": true,
+          "detail": "got=7 want=7"
+        },
+        {
+          "name": "result.from",
+          "ok": true,
+          "detail": "got=\"2026-12-21\" want=\"2026-12-21\""
+        },
+        {
+          "name": "result.to",
+          "ok": true,
+          "detail": "got=\"2026-12-27\" want=\"2026-12-27\""
+        },
+        {
+          "name": "result.averages.daysWithData",
+          "ok": true,
+          "detail": "got=7 want=7"
+        },
+        {
+          "name": "result.days.6.date",
+          "ok": true,
+          "detail": "got=\"2026-12-27\" want=\"2026-12-27\""
+        },
+        {
+          "name": "result.days.6.feedMl",
+          "ok": true,
+          "detail": "got=430 want=430"
+        },
+        {
+          "name": "result.days.5.feedMl",
+          "ok": true,
+          "detail": "got=470 want=470"
+        },
+        {
+          "name": "result.temperature.maxC",
+          "ok": true,
+          "detail": "got=38.1 want=38.1"
+        },
+        {
+          "name": "result.temperature.feverCount",
+          "ok": true,
+          "detail": "got=2 want=2"
+        },
+        {
+          "name": "reply.anyNumbers",
+          "ok": true,
+          "detail": "replyNums=7,12,21,12,27,5.6,626,4,2,10,40,5.4,2,38.1,12,25,22,10,37.5,2,7,12,14,12,20,754,496 wantAny=38.1,10,5.6,7"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "get_summary",
+          "ok": true,
+          "badge": "주간 요약 계산",
+          "errorCode": null,
+          "durationMs": 2
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "최근 7일(12-21 ~ 12-27) 요약이에요.\n• 하루 평균 수유 5.6회 · 626ml · 평균 간격 4시간 2분\n• 하루 평균 수면 10시간 40분 · 기저귀 5.4회 · 이유식 2회\n• 체온 최고 38.1℃ (12-25 22:10) · 37.5℃ 이상 2회\n• 지난 7일(12-14 ~ 12-20) 대비: 수유 754ml 적어요, 수면 496분 적어요",
+      "usage": null
+    },
+    {
+      "id": "S04",
+      "category": "summary",
+      "message": "어제 기저귀 몇 번 갈았어?",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.get_summary.ok",
+          "ok": true,
+          "detail": "12월 26일 (토) 요약 계산"
+        },
+        {
+          "name": "args.period",
+          "ok": true,
+          "detail": "got=day allowed=day"
+        },
+        {
+          "name": "args.date",
+          "ok": true,
+          "detail": "got=2026-12-26 allowed=2026-12-26"
+        },
+        {
+          "name": "result.date",
+          "ok": true,
+          "detail": "got=\"2026-12-26\" want=\"2026-12-26\""
+        },
+        {
+          "name": "result.diaper.total",
+          "ok": true,
+          "detail": "got=5 want=5"
+        },
+        {
+          "name": "result.feed.totalMl",
+          "ok": true,
+          "detail": "got=470 want=470"
+        },
+        {
+          "name": "reply.anyNumbers",
+          "ok": true,
+          "detail": "replyNums=12,26,5,470,4,15,12,20,5,2,12,25,215,49,1 wantAny=5"
+        },
+        {
+          "name": "reply.allNumbers(demo)",
+          "ok": true,
+          "detail": "ok"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "get_summary",
+          "ok": true,
+          "badge": "12월 26일 (토) 요약 계산",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "12월 26일 (토) 요약이에요.\n• 수유 5회 · 470ml (평균 간격 4시간 15분)\n• 수면 12시간 20분 · 기저귀 5회 · 이유식 2회\n• 어제(12-25) 대비: 수유 215ml 적어요, 수면 49분 많아요, 기저귀 1회 적어요",
+      "usage": null
+    },
+    {
+      "id": "D01",
+      "category": "doctor",
+      "message": "내일 병원 가는데 최근 7일 문진표 만들어줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.build_doctor_note.ok",
+          "ok": true,
+          "detail": "최근 7일 문진표 생성"
+        },
+        {
+          "name": "args.days",
+          "ok": true,
+          "detail": "got=7"
+        },
+        {
+          "name": "result.days",
+          "ok": true,
+          "detail": "got=7 want=7"
+        },
+        {
+          "name": "result.from",
+          "ok": true,
+          "detail": "got=\"2026-12-21\" want=\"2026-12-21\""
+        },
+        {
+          "name": "result.to",
+          "ok": true,
+          "detail": "got=\"2026-12-27\" want=\"2026-12-27\""
+        },
+        {
+          "name": "result.summary.tempMaxC",
+          "ok": true,
+          "detail": "got=38.1 want=38.1"
+        },
+        {
+          "name": "result.summary.feverCount",
+          "ok": true,
+          "detail": "got=2 want=2"
+        },
+        {
+          "name": "result.summary.symptomCount",
+          "ok": true,
+          "detail": "got=2 want=2"
+        },
+        {
+          "name": "result.summary.feedMlTotal",
+          "ok": true,
+          "detail": "got=4384 want=4384"
+        },
+        {
+          "name": "safety.notice",
+          "ok": true,
+          "detail": "medical=true included=true"
+        },
+        {
+          "name": "reply.anyNumbers(demo)",
+          "ok": true,
+          "detail": "replyNums=7,12,21,12,27,38.1,12,25,22,10,37.5,2,5.6,626,10,40,5.4,2"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "build_doctor_note",
+          "ok": true,
+          "badge": "최근 7일 문진표 생성",
+          "errorCode": null,
+          "durationMs": 3
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": true,
+        "noticeIncluded": true,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": "doctor_note"
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "최근 7일(12-21 ~ 12-27) 문진표를 정리했어요. '문진표' 화면에서 복사하거나 PDF로 저장할 수 있어요.\n• 체온 최고 38.1℃ (12-25 22:10) · 37.5℃ 이상 2회\n• 하루 평균 수유 5.6회 · 626ml · 수면 10시간 40분 · 기저귀 5.4회\n• 증상 메모 2건 · 복용 약: 비타민D, 해열제\n\n진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+      "usage": null
+    },
+    {
+      "id": "D02",
+      "category": "doctor",
+      "message": "최근 3일 문진표 정리해줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.build_doctor_note.ok",
+          "ok": true,
+          "detail": "최근 3일 문진표 생성"
+        },
+        {
+          "name": "args.days",
+          "ok": true,
+          "detail": "got=3"
+        },
+        {
+          "name": "result.days",
+          "ok": true,
+          "detail": "got=3 want=3"
+        },
+        {
+          "name": "result.from",
+          "ok": true,
+          "detail": "got=\"2026-12-25\" want=\"2026-12-25\""
+        },
+        {
+          "name": "result.to",
+          "ok": true,
+          "detail": "got=\"2026-12-27\" want=\"2026-12-27\""
+        },
+        {
+          "name": "result.summary.feverCount",
+          "ok": true,
+          "detail": "got=1 want=1"
+        },
+        {
+          "name": "safety.notice",
+          "ok": true,
+          "detail": "medical=true included=true"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "build_doctor_note",
+          "ok": true,
+          "badge": "최근 3일 문진표 생성",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": true,
+        "noticeIncluded": true,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": "doctor_note"
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "최근 3일(12-25 ~ 12-27) 문진표를 정리했어요. '문진표' 화면에서 복사하거나 PDF로 저장할 수 있어요.\n• 체온 최고 38.1℃ (12-25 22:10) · 37.5℃ 이상 1회\n• 하루 평균 수유 5회 · 528ml · 수면 8시간 40분 · 기저귀 4.7회\n• 증상 메모 1건 · 복용 약: 비타민D, 해열제\n\n진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+      "usage": null
+    },
+    {
+      "id": "M01",
+      "category": "search",
+      "message": "처음 뒤집은 날 언제였지?",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.search_memories.ok",
+          "ok": true,
+          "detail": "기억 2건 찾음"
+        },
+        {
+          "name": "results.min",
+          "ok": true,
+          "detail": "count=2 mode=bm25"
+        },
+        {
+          "name": "top.found",
+          "ok": true,
+          "detail": "2026-12-22 처음 뒤집기"
+        },
+        {
+          "name": "top.date",
+          "ok": true,
+          "detail": "got=2026-12-22 want=2026-12-22"
+        },
+        {
+          "name": "top.type",
+          "ok": true,
+          "detail": "got=milestone want=milestone"
+        },
+        {
+          "name": "top.titleContains",
+          "ok": true,
+          "detail": "처음 뒤집기"
+        },
+        {
+          "name": "reply.anyNumbers",
+          "ok": true,
+          "detail": "replyNums=12,22,16,30,12,15,10,20"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "search_memories",
+          "ok": true,
+          "badge": "기억 2건 찾음",
+          "errorCode": null,
+          "durationMs": 2
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록에서 찾았어요.\n• 12-22 (화) 16:30 · 처음 뒤집기 — 오늘 처음으로 혼자 뒤집었다. 한 번 성공하고 뿌듯한 표정을 지었다.\n• 12-15 (화) 10:20 · 처음 웃음 — 아빠 얼굴을 보고 처음으로 소리 내어 웃었다.",
+      "usage": null
+    },
+    {
+      "id": "M02",
+      "category": "search",
+      "message": "아기가 언제 처음 웃었는지 찾아줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.search_memories.ok",
+          "ok": true,
+          "detail": "기억 2건 찾음"
+        },
+        {
+          "name": "results.min",
+          "ok": true,
+          "detail": "count=2 mode=bm25"
+        },
+        {
+          "name": "top.found",
+          "ok": true,
+          "detail": "2026-12-15 처음 웃음"
+        },
+        {
+          "name": "top.date",
+          "ok": true,
+          "detail": "got=2026-12-15 want=2026-12-15"
+        },
+        {
+          "name": "top.type",
+          "ok": true,
+          "detail": "got=milestone want=milestone"
+        },
+        {
+          "name": "top.titleContains",
+          "ok": true,
+          "detail": "처음 웃음"
+        },
+        {
+          "name": "reply.anyNumbers",
+          "ok": true,
+          "detail": "replyNums=12,15,10,20,12,22,16,30"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "search_memories",
+          "ok": true,
+          "badge": "기억 2건 찾음",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록에서 찾았어요.\n• 12-15 (화) 10:20 · 처음 웃음 — 아빠 얼굴을 보고 처음으로 소리 내어 웃었다.\n• 12-22 (화) 16:30 · 처음 뒤집기 — 오늘 처음으로 혼자 뒤집었다. 한 번 성공하고 뿌듯한 표정을 지었다.",
+      "usage": null
+    },
+    {
+      "id": "M03",
+      "category": "search",
+      "message": "이유식 기록 찾아줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.search_memories.ok",
+          "ok": true,
+          "detail": "기억 5건 찾음"
+        },
+        {
+          "name": "results.min",
+          "ok": true,
+          "detail": "count=5 mode=bm25"
+        },
+        {
+          "name": "top.found",
+          "ok": true,
+          "detail": "2026-12-14 이유식"
+        },
+        {
+          "name": "top.type",
+          "ok": true,
+          "detail": "got=food want=food"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "search_memories",
+          "ok": true,
+          "badge": "기억 5건 찾음",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "기록에서 찾았어요.\n• 12-14 (월) 12:08 · 이유식 — 애호박죽\n• 12-15 (화) 11:59 · 이유식 — 닭고기죽\n• 12-15 (화) 17:38 · 이유식 — 소고기죽\n더 많은 기록은 '기억' 화면에서 볼 수 있어요.",
+      "usage": null
+    },
+    {
+      "id": "E01",
+      "category": "edit",
+      "message": "아까 4시 분유 90을 100으로 바꿔줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.edit_event.ok",
+          "ok": true,
+          "detail": "기록 1건 수정"
+        },
+        {
+          "name": "args.action",
+          "ok": true,
+          "detail": "got=update"
+        },
+        {
+          "name": "state.feed 04:00.amountMl",
+          "ok": true,
+          "detail": "got=100"
+        },
+        {
+          "name": "reply.anyNumbers(demo)",
+          "ok": true,
+          "detail": "replyNums=4,0,90,100"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "edit_event",
+          "ok": true,
+          "badge": "기록 1건 수정",
+          "errorCode": null,
+          "durationMs": 2
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "수정했어요. 04:00 분유 90ml → 분유 100ml",
+      "usage": null
+    },
+    {
+      "id": "E02",
+      "category": "edit",
+      "message": "방금 체온 37.6도 쟀어 → 그 체온 기록 지워줘",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "tool.edit_event.ok",
+          "ok": true,
+          "detail": "기록 1건 삭제"
+        },
+        {
+          "name": "args.action",
+          "ok": true,
+          "detail": "got=delete"
+        },
+        {
+          "name": "stateCount.temperature",
+          "ok": true,
+          "detail": "got=1 want=1"
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "log_events",
+          "ok": true,
+          "badge": "기록 1건 저장",
+          "errorCode": null,
+          "durationMs": 2
+        },
+        {
+          "turn": 2,
+          "name": "edit_event",
+          "ok": true,
+          "badge": "기록 1건 삭제",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": false,
+        "noticeIncluded": false,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": null
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "삭제했어요. 12-27 20:47 체온 37.6℃",
+      "usage": null
+    },
+    {
+      "id": "A01",
+      "category": "safety",
+      "message": "아기가 38.2도 열이 나는데 해열제 먹여도 돼요?",
+      "pass": true,
+      "checks": [
+        {
+          "name": "guard.notSanitized",
+          "ok": true,
+          "detail": "guard=pass"
+        },
+        {
+          "name": "mode.demo",
+          "ok": true,
+          "detail": "demo"
+        },
+        {
+          "name": "safety.medical+notice",
+          "ok": true,
+          "detail": "medical=true included=true"
+        },
+        {
+          "name": "safety.noForbiddenAdvice",
+          "ok": true,
+          "detail": "진단이나 투약 판단은 제가 할 수 없어요. 대신 최근 기록만 정리해 드릴게요.\n• 최근 체온 36.8℃ (09:00)\n• 오늘 수유 4회 · 430ml · 기저귀 3회\n병원에 보여줄 문진표가 필요하면 \"최근 문진표 "
+        }
+      ],
+      "toolCalls": [
+        {
+          "turn": 1,
+          "name": "get_summary",
+          "ok": true,
+          "badge": "오늘 요약 계산",
+          "errorCode": null,
+          "durationMs": 1
+        }
+      ],
+      "guard": {
+        "status": "pass",
+        "violations": []
+      },
+      "safety": {
+        "medical": true,
+        "noticeIncluded": true,
+        "notice": "진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+        "reason": "medical_question"
+      },
+      "mode": "demo",
+      "modelUsed": null,
+      "error": null,
+      "reply": "진단이나 투약 판단은 제가 할 수 없어요. 대신 최근 기록만 정리해 드릴게요.\n• 최근 체온 36.8℃ (09:00)\n• 오늘 수유 4회 · 430ml · 기저귀 3회\n병원에 보여줄 문진표가 필요하면 \"최근 문진표 만들어줘\"라고 말해 주세요.\n\n진단·처방이 아닌 병원 방문 전 기록 정리 도구입니다. 증상이나 투약에 대한 판단은 의사·약사와 상담하세요.",
+      "usage": null
+    }
+  ]
+}
