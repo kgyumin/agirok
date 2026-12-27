@@ -147,6 +147,16 @@
     </div>
   </div>
 
+  <div id="evidence-modal" class="modal-backdrop" hidden>
+    <div class="modal-sheet evidence-sheet" role="dialog" aria-modal="true" aria-labelledby="evidence-title">
+      <div class="evidence-head">
+        <h2 id="evidence-title" class="modal-title">실제 Gemini 라이브 실행 기록</h2>
+        <button type="button" id="btn-evidence-close" class="icon-btn" aria-label="닫기">✕</button>
+      </div>
+      <div id="evidence-body" class="evidence-body"></div>
+    </div>
+  </div>
+
   <script type="module" src="./static-demo.js"></script>
   <script type="module" src="./app.js"></script>
 </body>

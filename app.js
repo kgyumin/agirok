@@ -126,7 +126,9 @@ function renderMode() {
     banner.textContent = `AI 에이전트 연결됨 · ${h.model}${h.fallbackModel ? " (폴백 " + h.fallbackModel + ")" : ""}${h.embeddings ? " · 하이브리드 검색" : ""}`;
   } else if (h.staticDemo) {
     banner.className = "mode-banner demo";
-    banner.textContent = "체험 모드(브라우저 규칙 기반) — Gemini 서버 없이 이 브라우저에서 도구 호출·저장·계산이 똑같이 동작해요. 실제 AI 에이전트(Gemini)는 서버 연결 시 동작합니다.";
+    banner.innerHTML =
+      "체험 모드(브라우저 규칙 기반) — 서버 없이 같은 에이전트 코어(도구 5종)가 이 브라우저에서 동작해요. 실제 Gemini 에이전트는 서버 연결 시 동작합니다. " +
+      `<button type="button" id="btn-evidence" class="banner-btn">🔎 실제 Gemini 라이브 실행 기록 20건 보기</button>`;
   } else {
     banner.className = "mode-banner demo";
     banner.textContent = "체험 모드(규칙 기반) — Gemini 키가 연결되지 않아 규칙으로 응답해요. 도구 호출·저장·계산은 똑같이 동작해요.";
@@ -967,6 +969,79 @@ function renderMemory() {
   body.innerHTML = head + content;
 }
 
+// ---------- 실제 Gemini 라이브 실행 기록(정적 체험 모드 증빙) ----------
+let evidenceCache = null;
+const EVIDENCE_CATS = { log: "기록", summary: "요약", doctor: "문진표", search: "기억", edit: "수정", safety: "안전" };
+
+function closeEvidence() {
+  const m = $("#evidence-modal");
+  if (m) m.hidden = true;
+}
+
+function evidenceItemHtml(c) {
+  const chips = [];
+  for (const t of c.toolCalls ?? []) {
+    chips.push(`<span class="tool-badge ${t.ok ? "" : "fail"}">🔧 ${esc(t.name)} · ${esc(t.badge || (t.ok ? "성공" : "오류"))}</span>`);
+  }
+  const g = c.guard?.status;
+  if (g) {
+    const label =
+      g === "pass"
+        ? "숫자 가드 통과"
+        : g === "regenerated"
+          ? `숫자 가드 · 재생성 1회(감지: ${(c.guard.violations ?? []).map((v) => v.token).join(", ")})`
+          : "숫자 가드 · 수치 일부 숨김";
+    chips.push(`<span class="guard-chip ${g === "pass" ? "" : "warn"}">✓ ${esc(label)}</span>`);
+  }
+  if (c.safety?.medical) chips.push(`<span class="guard-chip warn">🛡 의료 안전 고지 포함</span>`);
+  const checks = c.checks ?? [];
+  const okChecks = checks.filter((x) => x.ok).length;
+  const checkHtml = checks
+    .map((x) => `<li class="${x.ok ? "ok" : "ng"}">${x.ok ? "✓" : "✗"} <code>${esc(x.name)}</code>${x.detail ? ` — ${esc(x.detail)}` : ""}</li>`)
+    .join("");
+  return `<div class="ev-item">
+    <div class="ev-top"><span class="tag">${esc(c.id)} · ${esc(EVIDENCE_CATS[c.category] ?? c.category)}</span><span class="ev-model">${esc(c.modelUsed || "-")}</span></div>
+    <div class="ev-q">Q. ${esc(c.message)}</div>
+    <div class="tool-log">${chips.join("")}</div>
+    <details><summary>답변·검증 항목 보기 (검증 ${okChecks}/${checks.length} 통과)</summary>
+      <div class="ev-a">${fmt(c.reply || "")}</div>
+      <ul class="ev-checks">${checkHtml}</ul>
+    </details>
+  </div>`;
+}
+
+async function openEvidence() {
+  const modal = $("#evidence-modal");
+  const body = $("#evidence-body");
+  if (!modal || !body) return;
+  modal.hidden = false;
+  if (!evidenceCache) {
+    body.innerHTML = `<p class="muted small">불러오는 중…</p>`;
+    try {
+      const res = await fetch("./live-evidence.json", { cache: "no-cache" });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      evidenceCache = await res.json();
+    } catch {
+      body.innerHTML = `<p class="muted small">기록을 불러오지 못했어요. 저장소의 evals/results-live.json 을 확인해 주세요.</p>`;
+      return;
+    }
+  }
+  const d = evidenceCache;
+  const cases = d.cases ?? [];
+  const totalChecks = cases.reduce((n, c) => n + (c.checks ?? []).length, 0);
+  const passedChecks = cases.reduce((n, c) => n + (c.checks ?? []).filter((x) => x.ok).length, 0);
+  const passed = cases.filter((c) => c.pass).length;
+  const models = [...new Set(cases.map((c) => c.modelUsed).filter(Boolean))].join(" · ");
+  const dateStr = String(d.now || d.finishedAt || "").slice(0, 10);
+  body.innerHTML = `
+    <div class="ev-note">
+      <strong>서버에서 실제 Gemini API로 실행해 저장한 기록(evals/results-live.json 원본)</strong>입니다.
+      ${esc(dateStr)} 실행 · 라이브 <b>${passed}/${cases.length}</b> 통과 · 자동 검증 항목 <b>${passedChecks}/${totalChecks}</b> 통과 · 모델 ${esc(models)}.<br>
+      이 체험 URL은 서버가 없어 같은 에이전트 코어를 브라우저 규칙 기반으로 실행합니다. 실제 LLM function calling(도구 선택·인자 생성·숫자 가드 재생성)은 이 기록과 시연 영상에서 그대로 확인하실 수 있습니다.
+    </div>
+    ${cases.map(evidenceItemHtml).join("")}`;
+}
+
 // ---------- 이벤트 바인딩 ----------
 function bindEvents() {
   document.addEventListener("click", (e) => {
@@ -994,6 +1069,8 @@ function bindEvents() {
     if (t.id === "btn-copy") return void copyDoctorNote();
     if (t.id === "btn-print") return void window.print();
     if (t.id === "btn-msearch") return void runMemorySearch($("#memory-input").value);
+    if (t.id === "btn-evidence") return void openEvidence();
+    if (t.id === "btn-evidence-close") return void closeEvidence();
     if (t.dataset.mq) {
       state.memoryQuery = t.dataset.mq;
       return void runMemorySearch(t.dataset.mq);
@@ -1022,8 +1099,12 @@ function bindEvents() {
   $("#modal").addEventListener("click", (e) => {
     if (e.target.id === "modal") closeModal();
   });
+  $("#evidence-modal").addEventListener("click", (e) => {
+    if (e.target.id === "evidence-modal") closeEvidence();
+  });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && !$("#modal").hidden) closeModal();
+    if (e.key === "Escape" && !$("#evidence-modal").hidden) closeEvidence();
   });
 }
 
